@@ -6,6 +6,8 @@ Hear a Markdown draft aloud with a local voice. Render a document or a folder to
 
 ## First listen
 
+Download the [Windows desktop installer](https://github.com/OthmanAdi/md-audio/releases/latest/download/md-audio-desktop-windows-x64-setup.exe) or the [standalone Windows CLI](https://github.com/OthmanAdi/md-audio/releases/latest/download/md-audio.exe). Both run on Windows x64 and use Python for local speech. The [release notes](https://github.com/OthmanAdi/md-audio/releases/latest) include setup steps and SHA-256 checksums.
+
 Once a voice is configured, listen to a Markdown file or preview and render a folder:
 
 ```powershell
