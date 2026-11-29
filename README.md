@@ -30,7 +30,18 @@ md-audio render lessons --recursive --voice piper:lessac --out-dir audio --combi
 | --- | --- |
 | [WAV anhören · 4,77 s](samples/thorsten.wav) | [WAV anhören · 5,55 s](samples/kerstin.wav) |
 
-The samples were produced locally on Windows. The cover plots the English recordings on the same time axis; each row has its own vertical scale. These samples demonstrate the voices, not an audio-quality guarantee. [English source](samples/night-train-en.txt) · [German source](samples/night-train-de.txt)
+The cover plots the two English recordings on the same time axis. Each row has its own vertical scale. [English source](samples/night-train-en.txt) · [German source](samples/night-train-de.txt)
+
+## Time to first speech
+
+On a Ryzen AI Max+ 395 running Windows 11, we played one short note five times per condition. Each trial started a new CLI process. The Windows output cursor recorded when the first speech signal reached the device.
+
+| Voice | Empty speech cache | Same note, cached |
+| --- | ---: | ---: |
+| Piper · Lessac | 3.29 s | 0.39 s |
+| Kokoro · Heart | 7.48 s | 0.41 s |
+
+These are medians. Windows kept its normal filesystem cache. An independent WASAPI loopback check matched both recordings to the audio delivered to the output endpoint. A cold two-paragraph Kokoro run had a roughly two-second gap before its second paragraph. [Workloads, ranges and reproduction](benchmarks/README.md)
 
 ## Install from source on Windows
 
