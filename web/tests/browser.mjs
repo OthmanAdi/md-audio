@@ -95,6 +95,7 @@ try {
   let energy = 0
   for (let offset = 44; offset < wav.length; offset += 2) energy += (wav.readInt16LE(offset) / 32768) ** 2
   assert.ok(Math.sqrt(energy / (dataSize / 2)) > 0.003, 'WAV must contain actual non-silent audio')
+  if (process.env.MD_AUDIO_KEEP_WAV) await writeFile(process.env.MD_AUDIO_KEEP_WAV, wav)
   assert.deepEqual(errors, [])
   assert.deepEqual(leaked, [])
   await page.setViewportSize({ width: 390, height: 844 })
