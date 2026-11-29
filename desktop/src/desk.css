@@ -140,8 +140,9 @@ main {
   padding: 0 12px;
 }
 .desk .folder {
-  width: 43px;
-  padding: 0;
+  flex: none;
+  gap: 6px;
+  padding: 0 12px;
 }
 .field [data-slot="native-select-wrapper"] {
   width: 100%;

@@ -353,7 +353,7 @@ export default function App() {
                   onClick={() => choose(true)}
                   disabled={busy}
                 >
-                  <FolderOpen />
+                  <FolderOpen /> Folder
                 </Button>
               </div>
               {source?.folder && (
@@ -447,7 +447,7 @@ export default function App() {
               </small>
               <h2>
                 {track?.label ||
-                  (source ? filename(source.path) : "Ready when you are")}
+                  (source ? filename(source.path) : "Drop a file or folder")}
               </h2>
               <p>
                 {track
