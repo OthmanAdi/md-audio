@@ -1,0 +1,18 @@
+{
+  "voice": "piper:lessac",
+  "endpoint": "1 - LG ULTRAWIDE (AMD High Definition Audio Device)",
+  "fixture": "A copper kettle whistles.\n\nAcross the square, a bicycle bell answers.",
+  "fresh_cache": true,
+  "synthesis_calls": 2,
+  "sample_rate": 48000,
+  "endpoint_period_ms": 10.0,
+  "packet_frames_median": 480,
+  "invalid_timestamp_packets": 0,
+  "discontinuities_after_first": 0,
+  "cli_cursor_ms": 4128.194,
+  "matched_endpoint_onset_from_before_process_creation_ms": 4151.6,
+  "opening_correlation": 0.9978,
+  "closing_correlation": 0.99166,
+  "end_minus_start_alignment_drift_ms": 0.23,
+  "passed": true
+}
