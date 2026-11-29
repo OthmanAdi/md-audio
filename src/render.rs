@@ -201,6 +201,8 @@ struct Cache<'a> {
     opts: &'a Options,
     runtime: String,
     worker: Option<Worker>,
+    #[cfg(feature = "bench-adapters")]
+    worker_starts: usize,
     hits: usize,
     calls: usize,
 }
@@ -227,6 +229,10 @@ impl Cache<'_> {
             .tempfile_in(&self.opts.cache_dir)?;
         if self.worker.is_none() {
             self.worker = Some(Worker::new(self.opts)?);
+            #[cfg(feature = "bench-adapters")]
+            {
+                self.worker_starts += 1;
+            }
         }
         self.calls += 1;
         let output = std::path::absolute(temp.path())?;
@@ -578,6 +584,8 @@ pub fn run(docs: &[Document], voice: &Voice, opts: &Options) -> Result<Value> {
         opts,
         runtime: file_digest(&opts.worker)?,
         worker: None,
+        #[cfg(feature = "bench-adapters")]
+        worker_starts: 0,
         hits: 0,
         calls: 0,
     };
@@ -585,6 +593,9 @@ pub fn run(docs: &[Document], voice: &Voice, opts: &Options) -> Result<Value> {
     let mut results = Vec::new();
     let mut first_wav_ms = None;
     let mut successes = 0;
+    #[cfg(feature = "bench-adapters")]
+    let fresh_worker =
+        std::env::var_os("MD_AUDIO_BENCH_FRESH_WORKER").is_some_and(|value| value == "1");
     for doc in docs {
         let prior = (cache.hits, cache.calls);
         let mut result = match render_doc(doc, &mut cache, &mut player) {
@@ -602,6 +613,10 @@ pub fn run(docs: &[Document], voice: &Voice, opts: &Options) -> Result<Value> {
         result["cache_hits"] = json!(cache.hits - prior.0);
         result["synthesis_calls"] = json!(cache.calls - prior.1);
         results.push(result);
+        #[cfg(feature = "bench-adapters")]
+        if fresh_worker {
+            cache.worker.take();
+        }
     }
     let mut errors = Vec::new();
     let mut first_speech_ms = None;
@@ -652,6 +667,10 @@ pub fn run(docs: &[Document], voice: &Voice, opts: &Options) -> Result<Value> {
         "first_speech_ms":first_speech_ms,"first_wav_ms":first_wav_ms,
         "elapsed_ms":started.elapsed().as_secs_f64()*1000.,"manifest":manifest});
     result["manifest_path"] = result["manifest"].clone();
+    #[cfg(feature = "bench-adapters")]
+    {
+        result["benchmark_worker_starts"] = json!(cache.worker_starts);
+    }
     serde_json::to_writer_pretty(&mut staging, &result)?;
     staging.flush()?;
     staging.persist_noclobber(manifest)?;
