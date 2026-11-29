@@ -1213,6 +1213,198 @@
               "worker_starts": 30
             }
           ]
+        },
+        {
+          "voice": "kokoro:af_heart",
+          "workload": "batch",
+          "condition": "cold_cache",
+          "attempts": 5,
+          "failed_attempts": 0,
+          "wall_s": {
+            "median": 106.86529059999157,
+            "min": 100.28922490007244,
+            "max": 113.11133049998898
+          },
+          "sampled_peak_rss_bytes": {
+            "median": 499073024,
+            "min": 498585600,
+            "max": 499478528
+          },
+          "audio_s": {
+            "median": 79.32666666666667,
+            "min": 79.32666666666667,
+            "max": 79.32666666666667
+          },
+          "real_time_factor": {
+            "median": 1.3471546844271565,
+            "min": 1.264256133709628,
+            "max": 1.4258928964617485
+          },
+          "first_wav_ms": {
+            "median": 7906.119000000001,
+            "min": 5929.924,
+            "max": 10851.191200000001
+          },
+          "successful_cache_counters": [
+            {
+              "repeat": 1,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 1
+            },
+            {
+              "repeat": 2,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 1
+            },
+            {
+              "repeat": 3,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 1
+            },
+            {
+              "repeat": 4,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 1
+            },
+            {
+              "repeat": 5,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 1
+            }
+          ]
+        },
+        {
+          "voice": "kokoro:af_heart",
+          "workload": "batch",
+          "condition": "primed_cache",
+          "attempts": 5,
+          "failed_attempts": 0,
+          "wall_s": {
+            "median": 0.9053660999052227,
+            "min": 0.8149058999260888,
+            "max": 0.9705955000827089
+          },
+          "sampled_peak_rss_bytes": {
+            "median": 31854592,
+            "min": 30703616,
+            "max": 33673216
+          },
+          "audio_s": {
+            "median": 79.32666666666667,
+            "min": 79.32666666666667,
+            "max": 79.32666666666667
+          },
+          "real_time_factor": {
+            "median": 0.011413136817025245,
+            "min": 0.01027278636767067,
+            "max": 0.012235425246861612
+          },
+          "first_wav_ms": {
+            "median": 350.53020000000004,
+            "min": 344.70980000000003,
+            "max": 407.8758
+          },
+          "successful_cache_counters": [
+            {
+              "repeat": 1,
+              "hits": 30,
+              "synthesis_calls": 0,
+              "worker_starts": 0
+            },
+            {
+              "repeat": 2,
+              "hits": 30,
+              "synthesis_calls": 0,
+              "worker_starts": 0
+            },
+            {
+              "repeat": 3,
+              "hits": 30,
+              "synthesis_calls": 0,
+              "worker_starts": 0
+            },
+            {
+              "repeat": 4,
+              "hits": 30,
+              "synthesis_calls": 0,
+              "worker_starts": 0
+            },
+            {
+              "repeat": 5,
+              "hits": 30,
+              "synthesis_calls": 0,
+              "worker_starts": 0
+            }
+          ]
+        },
+        {
+          "voice": "kokoro:af_heart",
+          "workload": "batch",
+          "condition": "fresh_worker_per_document",
+          "attempts": 5,
+          "failed_attempts": 0,
+          "wall_s": {
+            "median": 186.76017020002473,
+            "min": 155.2560418000212,
+            "max": 199.21097590005957
+          },
+          "sampled_peak_rss_bytes": {
+            "median": 325607424,
+            "min": 325046272,
+            "max": 325779456
+          },
+          "audio_s": {
+            "median": 79.32666666666667,
+            "min": 79.32666666666667,
+            "max": 79.32666666666667
+          },
+          "real_time_factor": {
+            "median": 2.354317634255291,
+            "min": 1.957173398605192,
+            "max": 2.511273752837124
+          },
+          "first_wav_ms": {
+            "median": 6609.852199999999,
+            "min": 5714.571,
+            "max": 7555.4024
+          },
+          "successful_cache_counters": [
+            {
+              "repeat": 1,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 30
+            },
+            {
+              "repeat": 2,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 30
+            },
+            {
+              "repeat": 3,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 30
+            },
+            {
+              "repeat": 4,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 30
+            },
+            {
+              "repeat": 5,
+              "hits": 0,
+              "synthesis_calls": 30,
+              "worker_starts": 30
+            }
+          ]
         }
       ]
     }

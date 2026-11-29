@@ -39,3 +39,5 @@ See [the sanitized Windows measurements](windows-summary.json) for per-condition
 | Export 30 notes | 8.410 s | 1.094 s | 113.195 s | 0.962 s |
 
 Each cell is the median of five successful runs. The worker-lifetime build ran the same 30-note Piper batch in 6.922 seconds with one worker, 94.398 seconds with one fresh worker per note, and 0.889 seconds from the primed cache. Reuse reduced the median cold wall time by 92.7 percent.
+
+Kokoro rendered the same 30-note folder in a median of 106.865 seconds with one loaded worker, 186.760 seconds with 30 fresh workers, and 0.905 seconds from the primed cache. Worker reuse reduced the median cold wall time by 42.8 percent. All five trials per condition rendered 30 WAVs. Three trials resumed with the same benchmark binary after an interruption.
