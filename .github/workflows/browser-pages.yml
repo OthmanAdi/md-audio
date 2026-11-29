@@ -1,0 +1,46 @@
+name: Publish browser reader
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'samples/heart.wav'
+      - 'LICENSE'
+      - '.github/workflows/browser-pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: md-audio-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: web/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v5.0.1

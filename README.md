@@ -1,10 +1,14 @@
 # md-audio
 
+[Open the free browser reader](https://othmanadi.github.io/md-audio/) · By Ahmad Othman Ammar Adi
+
 ![Two voices reading the same sentence on a four-second timeline.](assets/cover.png)
 
 Hear a Markdown draft aloud with a local voice. Render a document or a folder to WAV, preview the chapter order, chunk counts and omissions, and keep a machine-readable receipt of a batch.
 
 ## First listen
+
+**In your browser:** open a Markdown file and press **Play** to hear Heart. Select **Save WAV** once the recording is ready. On first use the browser downloads the voice and a roughly 92 MB speech model. Your document and generated audio stay on your device. A recent browser with WebAssembly SIMD and audio output is required. Model downloads require internet access.
 
 Download the [Windows desktop installer](https://github.com/OthmanAdi/md-audio/releases/latest/download/md-audio-desktop-windows-x64-setup.exe) or the [standalone Windows CLI](https://github.com/OthmanAdi/md-audio/releases/latest/download/md-audio.exe). Both run on Windows x64 and use Python for local speech. The [release notes](https://github.com/OthmanAdi/md-audio/releases/latest) include setup steps and SHA-256 checksums.
 
@@ -119,4 +123,12 @@ Use `--pronunciations profile.json` to apply a versioned set of literal spoken r
 Use `plan --show-text` when you explicitly want the spoken chunks in the plan; the plan excludes spoken text by default. JSON output is intended for automation; progress and diagnostics are written separately. Use `md-audio --help` and each command's `--help` for the available options. Markdown is treated as input data; review the plan for skipped content before relying on it as a complete reading.
 
 The Piper samples use Lessac medium, Thorsten high and Kerstin low. The Kokoro sample uses the v1.0 quantized model with `af_heart`. [Piper voice documentation](https://github.com/OHF-Voice/piper1-gpl/blob/main/docs/VOICES.md) · [Kokoro ONNX](https://github.com/thewh1teagle/kokoro-onnx)
+
+## Run the browser reader locally
+
+With Node.js 24 installed, run `npm ci` and `npm run dev` from `web/`. Open the local URL Vite prints. `npm test` checks Markdown narration and `npm run build` creates the static site in `web/dist/`. The public deployment uses GitHub Pages. Speech runs in a local browser worker and needs no API key, database, or hosted inference account.
+
+## License
+
+Original md-audio code is available under the [MIT License](LICENSE), copyright © 2026 Ahmad Othman Ammar Adi. Third-party libraries, fonts, engines and voice models retain their own licenses. [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M)
 
