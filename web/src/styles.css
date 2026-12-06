@@ -528,6 +528,7 @@ footer,
   margin: 13px 0;
 }
 footer {
+  flex-wrap: wrap;
   margin-top: clamp(42px, 6.2vw, 84px);
   padding: 17px 0 25px;
   border-top: 1px solid var(--rule);

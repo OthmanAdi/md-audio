@@ -1,10 +1,20 @@
+<img src="assets/orca-speech.png" width="64" height="64" align="left" alt="">
+
 # md-audio
 
-[Open the free browser reader](https://othmanadi.github.io/md-audio/) · By Ahmad Othman Ammar Adi
+Hear Markdown drafts and Orca terminal replies with voices that run on your device.
 
-![Two voices reading the same sentence on a four-second timeline.](assets/cover.png)
+[Open the free browser reader](https://othmanadi.github.io/md-audio/) · [Get Orca speech for Windows](https://github.com/OthmanAdi/md-audio/releases/tag/orca-speech-v1.0.0) · [MIT license](LICENSE)
 
-Hear a Markdown draft aloud with a local voice. Render a document or a folder to WAV, preview the chapter order, chunk counts and omissions, and keep a machine-readable receipt of a batch.
+## Read a selection in Orca on Windows
+
+Drag over a paragraph in an Orca terminal and release to hear it. Use it to listen to an agent's plan or status update while you keep working. **Ctrl+Alt+S** stops the current reading. **Ctrl+Alt+P** pauses or resumes listening.
+
+1. [Download the Windows x64 ZIP](https://github.com/OthmanAdi/md-audio/releases/download/orca-speech-v1.0.0/md-audio-orca-speech-windows-x64.zip) and extract all files.
+2. Run **Install-Orca-Speech.cmd**. On a fresh machine, it sets up a local English voice.
+3. In Orca, enable **Settings → Terminal → Copy on select**, then drag over text in a terminal.
+
+[Setup, voices, and troubleshooting](companion/README.md)
 
 ## First listen
 

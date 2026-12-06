@@ -477,6 +477,9 @@ export default function App() {
         <p className="privacy">Your file and audio stay in this browser.</p>
       </main>
       <footer>
+        <a href={repo + "/releases/tag/orca-speech-v1.0.0"}>
+          Orca speech for Windows <ArrowUpRight />
+        </a>
         <a href="https://othmanadi.com">
           Ahmad Othman Ammar Adi <ArrowUpRight />
         </a>

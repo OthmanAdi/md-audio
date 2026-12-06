@@ -1,0 +1,30 @@
+name: Orca companion
+on:
+  pull_request:
+    paths:
+      - 'companion/**'
+      - 'Install-Orca-Speech.cmd'
+      - 'assets/orca-speech.*'
+      - 'scripts/package-orca-companion.py'
+      - 'tests/test_*.py'
+      - '.github/workflows/orca-companion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - run: python -B -m unittest discover -s tests -p 'test_*.py' -v
+      - run: python scripts/package-orca-companion.py dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: orca-speech-windows-x64
+          path: dist/
+          if-no-files-found: error
