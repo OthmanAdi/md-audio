@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="name">
+  <title id="name">md-audio Orca speech</title>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#22231f"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="13.5" fill="none" stroke="#766e60"/>
+  <path d="M12 17h27v29H12z" fill="#453e32"/>
+  <path d="M16 22h19M16 31h15M16 40h8" stroke="#f8efdc" stroke-width="3" stroke-linecap="round"/>
+  <path d="M34 38v10m7-16v22m7-26v30m7-24v18" stroke="#ff8b57" stroke-width="3.5" stroke-linecap="round"/>
+</svg>
